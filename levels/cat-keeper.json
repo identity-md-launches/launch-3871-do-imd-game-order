@@ -1,0 +1,70 @@
+{
+  "id": "cat-keeper",
+  "name": { "zh": "养猫的姐姐", "en": "Cat Keeper" },
+  "note": { "zh": "猫没睡。它一扭屁股，就要扑了。", "en": "The cat is up. A wiggle means a pounce." },
+  "difficulty": 4,
+  "goal": 60,
+  "dawn": 110,
+  "sleeper": {
+    "pose": "open",
+    "build": "medium",
+    "skin": "#c98a63",
+    "hair": "long",
+    "hairColor": "#5b2f2a",
+    "top": "#ff9eb5",
+    "blanket": "#3e78b2",
+    "voice": 1.35,
+    "extras": []
+  },
+  "skin": [
+    { "at": "cheek", "flow": 1.5, "alarm": 1.5 },
+    { "at": "arm", "flow": 1.1, "alarm": 1 },
+    { "at": "foot", "flow": 1, "alarm": 0.7 }
+  ],
+  "wake": {
+    "start": 10,
+    "buzz": 15,
+    "bite": 9.5,
+    "calm": 8.5,
+    "awakeFor": 5.5
+  },
+  "attacks": {
+    "every": 2.2,
+    "warn": 0.95,
+    "slap": 5,
+    "slipper": 3,
+    "racket": 1,
+    "racketSpeed": 180
+  },
+  "room": {
+    "wall": "#6b4478",
+    "floor": "#3d4a6b",
+    "props": [
+      { "slot": "wall-left", "kind": "coat" },
+      { "slot": "wall-mid", "kind": "painting" },
+      { "slot": "floor-left", "kind": "armchair" },
+      { "slot": "floor-right", "kind": "minibar" }
+    ]
+  },
+  "twists": [
+    { "type": "cat", "speed": 170, "every": 3.6, "reach": 560 }
+  ],
+  "talk": {
+    "asleep": [
+      { "zh": "小鱼干藏好了……", "en": "Hid the fish snacks…" },
+      { "zh": "不许挠沙发……", "en": "Do not scratch the sofa…" },
+      { "zh": "喵……", "en": "Meow…" }
+    ],
+    "restless": [
+      { "zh": "别舔我的脸……", "en": "Stop licking my face…" },
+      { "zh": "你又在叫什么？", "en": "What are you buzzing about?" }
+    ],
+    "awake": [
+      { "zh": "咪咪，抓住它！", "en": "Kitty, get it!" },
+      { "zh": "敢咬我？！", "en": "You bit me?!" },
+      { "zh": "别躲了！", "en": "No more hiding!" }
+    ],
+    "win": { "zh": "猫！你在干嘛？！", "en": "Cat! You had one job!" },
+    "lose": { "zh": "乖猫，加鸡腿！", "en": "Good cat. Extra chicken!" }
+  }
+}

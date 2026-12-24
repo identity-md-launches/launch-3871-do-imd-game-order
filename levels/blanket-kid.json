@@ -1,0 +1,68 @@
+{
+  "id": "blanket-kid",
+  "name": { "zh": "裹被子的小孩", "en": "Blanket Kid" },
+  "note": { "zh": "全身裹紧，只有一只脚会伸出来。", "en": "All wrapped up. Only one foot comes out." },
+  "difficulty": 2,
+  "goal": 55,
+  "dawn": 115,
+  "sleeper": {
+    "pose": "covered",
+    "build": "small",
+    "skin": "#f7c59f",
+    "hair": "spiky",
+    "hairColor": "#2f2a4a",
+    "top": "#ffd166",
+    "blanket": "#4fa38a",
+    "voice": 1.7,
+    "extras": ["freckles"]
+  },
+  "skin": [
+    { "at": "foot", "flow": 1.4, "alarm": 1.1 }
+  ],
+  "wake": {
+    "start": 5,
+    "buzz": 13,
+    "bite": 8.5,
+    "calm": 9,
+    "awakeFor": 5
+  },
+  "attacks": {
+    "every": 2.3,
+    "warn": 1.05,
+    "slap": 4,
+    "slipper": 4,
+    "racket": 0,
+    "racketSpeed": 160
+  },
+  "room": {
+    "wall": "#35608a",
+    "floor": "#6b4a3a",
+    "props": [
+      { "slot": "wall-left", "kind": "speaker" },
+      { "slot": "wall-mid", "kind": "coat" },
+      { "slot": "floor-left", "kind": "boots" },
+      { "slot": "floor-right", "kind": "suitcase" }
+    ]
+  },
+  "twists": [
+    { "type": "foot-hide", "out": 4.2, "in": 2.2 }
+  ],
+  "talk": {
+    "asleep": [
+      { "zh": "我是恐龙……嗷……", "en": "I am a dinosaur… rawr…" },
+      { "zh": "不要吃青菜……", "en": "No vegetables…" },
+      { "zh": "再玩五分钟……", "en": "Five more minutes…" }
+    ],
+    "restless": [
+      { "zh": "嘻嘻，好痒……", "en": "Hehe, that tickles…" },
+      { "zh": "床底下有怪物？", "en": "Monster under the bed?" }
+    ],
+    "awake": [
+      { "zh": "妈！有蚊子！", "en": "Muuum! A mosquito!" },
+      { "zh": "看我的无敌拖鞋！", "en": "Behold my mighty slipper!" },
+      { "zh": "哪里跑！", "en": "Come back here!" }
+    ],
+    "win": { "zh": "我的脚趾头！", "en": "My toe!" },
+    "lose": { "zh": "我打中啦！", "en": "I got it! I got it!" }
+  }
+}

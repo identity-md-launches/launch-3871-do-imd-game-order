@@ -1,0 +1,14 @@
+export const HAIR: string[];
+export const EXTRAS: string[];
+export const BUILDS: string[];
+export const POSES: string[];
+export const SPOTS: string[];
+export const WALL_SLOTS: string[];
+export const FLOOR_SLOTS: string[];
+export const WALL_PROPS: string[];
+export const FLOOR_PROPS: string[];
+export const ICONS: string[];
+export const TWISTS: Record<string, Record<string, [number, number]>>;
+export function checkLevel(data: unknown, expectedId?: string): string[];
+export function checkIndex(data: unknown): string[];
+export function checkIndexEntry(entry: unknown): string | null;

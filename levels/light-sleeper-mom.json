@@ -1,0 +1,71 @@
+{
+  "id": "light-sleeper-mom",
+  "name": { "zh": "失眠多年的妈妈", "en": "Sleepless Mom" },
+  "note": { "zh": "她什么都听得见。飞慢一点，轻一点。", "en": "She hears everything. Fly slow, fly soft." },
+  "difficulty": 6,
+  "goal": 70,
+  "dawn": 125,
+  "sleeper": {
+    "pose": "open",
+    "build": "medium",
+    "skin": "#f0bd98",
+    "hair": "curlers",
+    "hairColor": "#7a3b2e",
+    "top": "#c77dff",
+    "blanket": "#b8476b",
+    "voice": 1.15,
+    "extras": ["bags"]
+  },
+  "skin": [
+    { "at": "arm", "flow": 1.1, "alarm": 0.8 },
+    { "at": "cheek", "flow": 1.6, "alarm": 1.5 },
+    { "at": "forehead", "flow": 1.4, "alarm": 1.3 },
+    { "at": "foot", "flow": 1, "alarm": 0.6 }
+  ],
+  "wake": {
+    "start": 15,
+    "buzz": 16,
+    "bite": 9.5,
+    "calm": 9,
+    "awakeFor": 6.5
+  },
+  "attacks": {
+    "every": 1.8,
+    "warn": 0.85,
+    "slap": 5,
+    "slipper": 4,
+    "racket": 3,
+    "racketSpeed": 195
+  },
+  "room": {
+    "wall": "#54305f",
+    "floor": "#2e3a5f",
+    "props": [
+      { "slot": "wall-left", "kind": "painting" },
+      { "slot": "wall-mid", "kind": "tv" },
+      { "slot": "floor-left", "kind": "suitcase" },
+      { "slot": "floor-right", "kind": "boots" }
+    ]
+  },
+  "twists": [
+    { "type": "keen-ears", "range": 1500, "gain": 16 }
+  ],
+  "talk": {
+    "asleep": [
+      { "zh": "灯关了吗……", "en": "Are the lights off…" },
+      { "zh": "谁的袜子……", "en": "Whose socks are these…" },
+      { "zh": "我没睡，我在想事。", "en": "Not asleep. Just thinking." }
+    ],
+    "restless": [
+      { "zh": "楼上在掉弹珠？", "en": "Who dropped a marble?" },
+      { "zh": "冰箱在响。", "en": "The fridge is humming." }
+    ],
+    "awake": [
+      { "zh": "我听见你眨眼了！", "en": "I heard you blink!" },
+      { "zh": "八年没睡好了！", "en": "Eight years without sleep!" },
+      { "zh": "今晚你别想走！", "en": "You are not leaving!" }
+    ],
+    "win": { "zh": "算了……呼……", "en": "Whatever… zzz…" },
+    "lose": { "zh": "终于……安静了。", "en": "Finally. Quiet." }
+  }
+}

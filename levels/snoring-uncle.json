@@ -1,0 +1,71 @@
+{
+  "id": "snoring-uncle",
+  "name": { "zh": "打呼噜的大叔", "en": "Snoring Uncle" },
+  "note": { "zh": "他一吸一呼，都会把你吹得团团转。", "en": "Each snore sucks you in, then blows you away." },
+  "difficulty": 1,
+  "goal": 50,
+  "dawn": 120,
+  "sleeper": {
+    "pose": "open",
+    "build": "big",
+    "skin": "#f2b48c",
+    "hair": "bald",
+    "hairColor": "#4a3329",
+    "top": "#6fb7c9",
+    "blanket": "#d9674e",
+    "voice": 0.65,
+    "extras": ["moustache", "stubble", "snot-bubble"]
+  },
+  "skin": [
+    { "at": "belly", "flow": 1.2, "alarm": 0.8 },
+    { "at": "arm", "flow": 1, "alarm": 1 },
+    { "at": "cheek", "flow": 1.5, "alarm": 1.6 },
+    { "at": "foot", "flow": 0.8, "alarm": 0.6 }
+  ],
+  "wake": {
+    "start": 5,
+    "buzz": 14,
+    "bite": 8,
+    "calm": 9,
+    "awakeFor": 5
+  },
+  "attacks": {
+    "every": 2.6,
+    "warn": 1.15,
+    "slap": 5,
+    "slipper": 1,
+    "racket": 0,
+    "racketSpeed": 160
+  },
+  "room": {
+    "wall": "#4b4a8f",
+    "floor": "#5a3a5e",
+    "props": [
+      { "slot": "wall-left", "kind": "painting" },
+      { "slot": "wall-mid", "kind": "tv" },
+      { "slot": "floor-left", "kind": "suitcase" },
+      { "slot": "floor-right", "kind": "armchair" }
+    ]
+  },
+  "twists": [
+    { "type": "snore", "power": 190, "inhale": 1.8, "exhale": 1.6 }
+  ],
+  "talk": {
+    "asleep": [
+      { "zh": "红烧肉……再来一碗……", "en": "Braised pork… one more bowl…" },
+      { "zh": "老板……不加班……", "en": "Boss… no overtime…" },
+      { "zh": "这局我赢了……", "en": "I win this hand…" }
+    ],
+    "restless": [
+      { "zh": "嗯？谁在唱歌？", "en": "Hm? Who is singing?" },
+      { "zh": "痒……痒死了……", "en": "Itchy… so itchy…" }
+    ],
+    "awake": [
+      { "zh": "蚊子！！！", "en": "MOSQUITO!!!" },
+      { "zh": "有本事别跑！", "en": "Stand still and fight!" },
+      { "zh": "我看见你了！", "en": "I can see you!" }
+    ],
+    "win": { "zh": "怎么这么痒啊？！", "en": "Why am I so itchy?!" },
+    "lose": { "zh": "哼，睡觉。", "en": "Hmph. Back to sleep." }
+  }
+}

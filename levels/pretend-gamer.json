@@ -1,0 +1,70 @@
+{
+  "id": "pretend-gamer",
+  "name": { "zh": "装睡的玩家", "en": "Pretend Sleeper" },
+  "note": { "zh": "他会偷看。他一睁眼，你就别动。", "en": "He peeks. When his eye opens, freeze." },
+  "difficulty": 3,
+  "goal": 60,
+  "dawn": 110,
+  "sleeper": {
+    "pose": "open",
+    "build": "medium",
+    "skin": "#e9b793",
+    "hair": "messy",
+    "hairColor": "#3b2c5c",
+    "top": "#3f4660",
+    "blanket": "#7a5bc7",
+    "voice": 1,
+    "extras": ["headset", "bags"]
+  },
+  "skin": [
+    { "at": "arm", "flow": 1.1, "alarm": 0.9 },
+    { "at": "forehead", "flow": 1.4, "alarm": 1.4 },
+    { "at": "foot", "flow": 0.9, "alarm": 0.7 }
+  ],
+  "wake": {
+    "start": 12,
+    "buzz": 14,
+    "bite": 9,
+    "calm": 8,
+    "awakeFor": 5.5
+  },
+  "attacks": {
+    "every": 2.1,
+    "warn": 0.98,
+    "slap": 5,
+    "slipper": 2,
+    "racket": 2,
+    "racketSpeed": 170
+  },
+  "room": {
+    "wall": "#3c3570",
+    "floor": "#2f4a5c",
+    "props": [
+      { "slot": "wall-left", "kind": "tv" },
+      { "slot": "wall-mid", "kind": "speaker" },
+      { "slot": "floor-left", "kind": "minibar" },
+      { "slot": "floor-right", "kind": "armchair" }
+    ]
+  },
+  "twists": [
+    { "type": "faker", "every": 5, "look": 1.6 }
+  ],
+  "talk": {
+    "asleep": [
+      { "zh": "我睡着了，真的。", "en": "I am asleep. Really." },
+      { "zh": "呼……呼……（假的）", "en": "Zzz… zzz… (fake)" },
+      { "zh": "就差一颗星……", "en": "One star to go…" }
+    ],
+    "restless": [
+      { "zh": "网络好卡……", "en": "So much lag…" },
+      { "zh": "谁在偷袭我？", "en": "Who is flanking me?" }
+    ],
+    "awake": [
+      { "zh": "发现敌人！", "en": "Enemy spotted!" },
+      { "zh": "这一掌必中！", "en": "This one will not miss!" },
+      { "zh": "你被我瞄准了！", "en": "I have you in my sights!" }
+    ],
+    "win": { "zh": "我又输给了蚊子！", "en": "I lost to a mosquito!" },
+    "lose": { "zh": "漂亮！一击命中！", "en": "Clean hit!" }
+  }
+}

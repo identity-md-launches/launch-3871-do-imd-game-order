@@ -1,0 +1,10 @@
+{
+  "levels": [
+    {"id": "snoring-uncle", "icon": "snore", "name": {"zh": "打呼噜的大叔", "en": "Snoring Uncle"}},
+    {"id": "blanket-kid", "icon": "foot", "name": {"zh": "裹被子的小孩", "en": "Blanket Kid"}},
+    {"id": "pretend-gamer", "icon": "phone", "name": {"zh": "装睡的玩家", "en": "Pretend Sleeper"}},
+    {"id": "cat-keeper", "icon": "cat", "name": {"zh": "养猫的姐姐", "en": "Cat Keeper"}},
+    {"id": "ready-grandpa", "icon": "fan", "name": {"zh": "有备而来的爷爷", "en": "Ready Grandpa"}},
+    {"id": "light-sleeper-mom", "icon": "ear", "name": {"zh": "失眠多年的妈妈", "en": "Sleepless Mom"}}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "i-am-that-mosquito",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A cartoon browser game: you are the mosquito in a dark hotel room at 3 a.m.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "check:levels": "node tools/check-all-levels.mjs",
+    "test": "node --experimental-strip-types --no-warnings tests/run.mjs",
+    "build": "npm run typecheck && npm run check:levels && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

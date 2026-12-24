@@ -1,0 +1,71 @@
+{
+  "id": "ready-grandpa",
+  "name": { "zh": "有备而来的爷爷", "en": "Ready Grandpa" },
+  "note": { "zh": "风扇会吹走你，蚊香会熏晕你。", "en": "The fan shoves you. The smoke makes you dizzy." },
+  "difficulty": 5,
+  "goal": 65,
+  "dawn": 110,
+  "sleeper": {
+    "pose": "open",
+    "build": "medium",
+    "skin": "#eab08a",
+    "hair": "silver",
+    "hairColor": "#e9ecf5",
+    "top": "#f3efe0",
+    "blanket": "#5c8f4e",
+    "voice": 0.8,
+    "extras": ["glasses", "beard"]
+  },
+  "skin": [
+    { "at": "arm", "flow": 1, "alarm": 0.9 },
+    { "at": "nose", "flow": 1.7, "alarm": 1.7 },
+    { "at": "belly", "flow": 1.2, "alarm": 1.1 },
+    { "at": "foot", "flow": 1, "alarm": 0.7 }
+  ],
+  "wake": {
+    "start": 10,
+    "buzz": 15,
+    "bite": 10,
+    "calm": 8,
+    "awakeFor": 6
+  },
+  "attacks": {
+    "every": 2.1,
+    "warn": 0.9,
+    "slap": 4,
+    "slipper": 3,
+    "racket": 3,
+    "racketSpeed": 185
+  },
+  "room": {
+    "wall": "#2f5d62",
+    "floor": "#5b4632",
+    "props": [
+      { "slot": "wall-left", "kind": "painting" },
+      { "slot": "wall-mid", "kind": "coat" },
+      { "slot": "floor-left", "kind": "boots" }
+    ]
+  },
+  "twists": [
+    { "type": "fan", "power": 230, "period": 7 },
+    { "type": "coil", "puffs": 1.3, "dizzy": 3.6 }
+  ],
+  "talk": {
+    "asleep": [
+      { "zh": "我年轻的时候啊……", "en": "Back in my day…" },
+      { "zh": "将军……", "en": "Checkmate…" },
+      { "zh": "这西瓜保熟……", "en": "This melon is ripe…" }
+    ],
+    "restless": [
+      { "zh": "什么？大声点！", "en": "What? Speak up!" },
+      { "zh": "谁动我的假牙？", "en": "Who moved my teeth?" }
+    ],
+    "awake": [
+      { "zh": "我打蚊子六十年了！", "en": "Sixty years of swatting!" },
+      { "zh": "尝尝电蚊拍！", "en": "Taste the racket!" },
+      { "zh": "小东西，过来！", "en": "Come here, small fry!" }
+    ],
+    "win": { "zh": "现在的蚊子真厉害。", "en": "They fly better these days." },
+    "lose": { "zh": "姜还是老的辣！", "en": "Old hands, fast hands!" }
+  }
+}

@@ -10,7 +10,7 @@ Six sleepers, each with one twist: a snoring uncle, a kid under a blanket, a gam
 
 | Do this | Mouse | Touch | Keyboard |
 | --- | --- | --- | --- |
-| Fly | Move | Drag one finger; the mosquito stays above it | Arrow keys or WASD |
+| Fly | Move | Drag one finger; the mosquito stays above it, except on a pink ring | Arrow keys or WASD |
 | Drink | Hold the button on a pink ring | Rest the finger on a pink ring | Hold Space or Enter on a pink ring |
 | Stop drinking | Let go | Lift or drag away | Let go |
 | Fly softly | Move a little at a time | Move slowly | Hold Shift |
@@ -73,8 +73,8 @@ The last run against the committed `dist/`:
 | Command | Result |
 | --- | --- |
 | `npm run build` (runs `tsc --noEmit` and the level checks first) | Passed, 6 levels |
-| `npm test` | 13 of 13 passed |
-| Browser run in Chromium with real mouse, touch and key input | 7 of 7 passed |
+| `npm test` | 14 of 14 passed |
+| Browser run in Chromium with real mouse, touch and key input | 35 of 35 passed |
 | Design probe `taste.mjs` at 320, 390 and 1440 wide | 16 of 16 passed |
 
 Not checked: Safari, Firefox, a physical phone, and a screen reader. [VALIDATION.md](VALIDATION.md) has the details.

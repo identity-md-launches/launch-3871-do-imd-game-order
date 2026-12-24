@@ -206,6 +206,40 @@ test('hiding calms the sleeper and buzzing does the opposite', () => {
   assert.ok(sim.wake > before && sim.mult === 2);
 });
 
+test('a finger on a ring means that ring, and dragging away means leaving', () => {
+  let rings = 0;
+  for (const layout of [screens.phone, screens.small, screens.phoneFlat])
+    for (const e of index.levels) {
+      const level = read(e.id);
+      for (const { at } of level.skin) {
+        const sim = new Sim(level, layout, rngFrom(1));
+        const f = sim.spotAt(at);
+        const input = { kind: 'pointer', x: f.x, y: f.y, dx: 0, dy: 0, hold: true, touch: true };
+        for (let i = 0; i < 150; i++) {
+          Object.assign(input, sim.ringAt(f.x, f.y) ?? {});
+          sim.step(DT, input);
+        }
+        assert.ok(sim.belly > 0.02, `${e.id} ${at}: belly ${sim.belly}`);
+        rings++;
+      }
+    }
+  const sim = new Sim(read('blanket-kid'), screens.phone, rngFrom(1));
+  const p = sim.spotAt('foot');
+  assert.ok(sim.ringAt(p.x + 57, p.y));
+  assert.equal(sim.ringAt(p.x + 60, p.y), null);
+  // while drinking, a wobbling finger does not let go
+  sim.spot = 'foot';
+  assert.ok(sim.ringAt(p.x + 90, p.y));
+  assert.equal(sim.ringAt(p.x + 94, p.y), null);
+  // a foot under the blanket and a full belly offer no ring
+  sim.pose.foot = 0;
+  assert.equal(sim.ringAt(sim.spotAt('foot').x, sim.spotAt('foot').y), null);
+  sim.pose.foot = 1;
+  Object.assign(sim, { spot: null, belly: 1 });
+  assert.equal(sim.ringAt(p.x, p.y), null);
+  return `${rings} rings`;
+});
+
 test('tools/validate-level.mjs names the problem and exits with 1', () => {
   const dir = mkdtempSync(join(tmpdir(), 'levels-'));
   const run = (name, text) => {

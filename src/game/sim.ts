@@ -4,6 +4,8 @@ import type { Layout, Pose } from './layout.ts';
 import type { Cause, Input, Level, Result, SpotName, Twist } from './types.ts';
 
 export const SPOT_R = 58;
+/** pull the pointer this far from the bite to take off */
+const LEAVE_R = SPOT_R + 34;
 export const EAR_R = 105;
 export const SLAP_R = 100;
 export const MAX_MULT = 4;
@@ -202,6 +204,24 @@ export class Sim {
   canBite(at: SpotName): boolean {
     return at !== 'foot' || this.pose.foot > 0.7;
   }
+  /** The bite ring under a point. The ring you are drinking from reaches as far as the take-off distance. */
+  ringAt(x: number, y: number): { x: number; y: number } | null {
+    if (this.belly >= 1 && !this.spot) return null;
+    let best: { x: number; y: number } | null = null;
+    let near = SPOT_R;
+    for (const s of this.level.skin) {
+      if (!this.canBite(s.at)) continue;
+      const p = this.spotAt(s.at);
+      const d = Math.hypot(x - p.x, y - p.y);
+      if (d < near) {
+        near = d;
+        best = p;
+      }
+    }
+    if (best || !this.spot || !this.canBite(this.spot)) return best;
+    const p = this.spotAt(this.spot);
+    return Math.hypot(x - p.x, y - p.y) <= LEAVE_R ? p : null;
+  }
   maxSpeed(): number {
     return 580 - 330 * this.belly;
   }
@@ -284,7 +304,7 @@ export class Sim {
     // landing and taking off
     if (this.spot) {
       const p = this.spotAt(this.spot);
-      const away = input.kind === 'pointer' ? Math.hypot(input.x - p.x, input.y - p.y) > SPOT_R + 34 : input.dx !== 0 || input.dy !== 0;
+      const away = input.kind === 'pointer' ? Math.hypot(input.x - p.x, input.y - p.y) > LEAVE_R : input.dx !== 0 || input.dy !== 0;
       if (!input.hold || away || !this.canBite(this.spot)) {
         if (!this.canBite(this.spot)) this.vy = -320;
         this.spot = null;

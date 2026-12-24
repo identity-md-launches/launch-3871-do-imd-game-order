@@ -18,7 +18,7 @@ interface Ending {
 }
 
 const LIST_FAILED: Line = { zh: '关卡列表没有加载出来，请检查网络后重试。', en: 'Unable to load the level list. Check your connection and try again.' };
-const NONE_LEFT: Line = { zh: '没有可以玩的关卡。', en: 'No level could be opened. Reload the page to try again.' };
+const NONE_LEFT: Line = { zh: '没有可以玩的关卡，请重试。', en: 'No level could be opened. Try again.' };
 
 export function App() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -93,6 +93,8 @@ export function App() {
     try {
       const list = await loadIndex();
       setLevels(list);
+      // a level that failed before may load now; opening it runs the checks again
+      setSkipped([]);
       if (list.length === 0) setProblem(NONE_LEFT);
     } catch {
       setProblem(LIST_FAILED);
@@ -314,9 +316,9 @@ export function App() {
             <Bi zh="暂停" en="Paused" />
           </h2>
           <dl className="keys">
-            <Row zh="飞" en="Fly" v="Mouse, finger, arrows, WASD" />
-            <Row zh="吸血" en="Drink" v="Hold on skin, or Space" />
-            <Row zh="轻轻飞" en="Fly softly" v="Move slowly, or Shift" />
+            <Row zh="飞" en="Fly" v={{ zh: '鼠标、手指、方向键或 WASD', en: 'Mouse, finger, arrows, WASD' }} />
+            <Row zh="吸血" en="Drink" v={{ zh: '在皮肤上按住，或按住空格键', en: 'Hold on skin, or Space' }} />
+            <Row zh="轻轻飞" en="Fly softly" v={{ zh: '缓慢移动，或按住 Shift', en: 'Move slowly, or Shift' }} />
             <Row zh="重来" en="Restart" v="R" />
             <Row zh="静音" en="Mute" v="M" />
           </dl>
@@ -402,12 +404,12 @@ export function App() {
   );
 }
 
-const Row = ({ zh, en, v }: Line & { v: string | number }) => (
+const Row = ({ zh, en, v }: Line & { v: string | number | Line }) => (
   <div>
     <dt>
-      <Bi zh={zh} en={en} />
+      <Bi zh={zh} en={en} stack={typeof v === 'object'} />
     </dt>
-    <dd className="num">{typeof v === 'number' ? v.toLocaleString('en-US') : v}</dd>
+    <dd className="num">{typeof v === 'number' ? v.toLocaleString('en-US') : typeof v === 'string' ? v : <Bi {...v} stack />}</dd>
   </div>
 );
 

@@ -75,6 +75,8 @@ In play, `.hud` is a three-row bar on narrow screens and one row from 740px or o
 
 The room has the shape of the screen. `makeLayout` returns a tall arrangement (below 0.85 width to height) or a wide one; both place the bed, window, props, fan, coil and cat. Nothing is cropped.
 
+Touch: the mosquito flies 58px above the finger so it stays visible. A held finger inside a visible bite ring aims at the ring itself, and stays on it until it is dragged 92 world units away (`ringAt` in `src/game/sim.ts`, `aimFinger` in `src/game/engine.ts`).
+
 ## Elevation & Depth
 
 Flat. Panels are separated by tone. Buttons have a solid inner lower lip (`inset 0 -4px 0`) in place of a shadow. Pause dims the room with a 55% plum backdrop; results leave it clear so the ending stays visible. On the canvas depth comes from a night tint with moonlight and a lamp that turns on when the sleeper wakes.
@@ -92,6 +94,7 @@ Radii: `--radius-s` 10px for cards and icon buttons, `--radius-m` 16px for butto
 | Level card | `.card` in `src/ui/App.tsx` | Starts that level. Shows the best score, or "Broken file" when skipped |
 | Meter | `.gauge` and `.track` in `src/ui/HudBar.tsx` | `role="meter"`. The fill reads `--v` from 0 to 1 |
 | Dialog | `Sheet` in `src/ui/App.tsx` | Native `<dialog>`: traps focus, Escape resumes or leaves, the main button gets focus. `side` puts it away from the ending |
+| Dialog row | `Row` in `src/ui/App.tsx`, `.keys` and `.sums` in `src/styles.css` | Label at the start, value at the end. A value in two languages goes on two lines, and so does its label, so each language shares a line. At most 520px high or under 360px wide, `.keys` drops to `--size-s` so all buttons stay in view |
 | Two-language text | `Bi` in `src/ui/copy.tsx` | Tags each language for screen readers. `stack` puts them on two lines |
 | Icons | `src/ui/icons.tsx` | 24px grid, 2.2 stroke, `currentColor` |
 | Drawing helpers | `src/game/pen.ts` | `blob`, `box`, `oval`, `line` with `ink` for fill and outline |

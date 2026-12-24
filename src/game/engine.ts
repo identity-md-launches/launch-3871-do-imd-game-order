@@ -80,6 +80,8 @@ export class Engine {
   private input: Input = { kind: 'none', x: 0, y: 0, dx: 0, dy: 0, hold: false, touch: false };
   private keys = new Set<string>();
   private pointer: number | null = null;
+  /** the finger on the glass, in CSS pixels from the corner of the canvas */
+  private finger: { x: number; y: number } | null = null;
   private last = 0;
   private time = 0;
   private freeze = 0;
@@ -137,6 +139,7 @@ export class Engine {
     this.mode = on ? 'paused' : 'play';
     this.keys.clear();
     this.input.hold = false;
+    this.finger = null;
     this.input.dx = this.input.dy = 0;
     if (on) this.sound.suspend();
     else this.sound.resume();
@@ -166,6 +169,7 @@ export class Engine {
     this.hint = 'move';
     this.hintT = this.hungryT = 0;
     this.pointer = null;
+    this.finger = null;
     this.keys.clear();
     this.input = { kind: 'none', x: this.sim.x, y: this.sim.y, dx: 0, dy: 0, hold: false, touch: false };
     if (this.mode === 'title') {
@@ -223,14 +227,14 @@ export class Engine {
     const aim = (e: PointerEvent): void => {
       const r = this.cv.getBoundingClientRect();
       const px = e.clientX - r.left;
-      let py = e.clientY - r.top;
+      const py = e.clientY - r.top;
       const touch = e.pointerType === 'touch';
-      // keep the mosquito visible above the finger, but let it reach the floor
-      if (touch) py -= FINGER_LIFT * Math.min(1, Math.max(0, (this.cssH - py) / 140));
       this.input.kind = 'pointer';
       this.input.touch = touch;
       this.input.x = px / this.S;
       this.input.y = py / this.S;
+      this.finger = touch ? { x: px, y: py } : null;
+      this.aimFinger();
     };
     on<PointerEvent>(this.cv, 'pointerdown', (e) => {
       if (this.mode !== 'play' || (this.pointer !== null && this.pointer !== e.pointerId)) return;
@@ -241,8 +245,8 @@ export class Engine {
       } catch {
         // the pointer is already gone
       }
-      aim(e);
       this.input.hold = true;
+      aim(e);
     });
     on<PointerEvent>(this.cv, 'pointermove', (e) => {
       if (this.mode !== 'play' || (this.pointer !== null && this.pointer !== e.pointerId)) return;
@@ -251,6 +255,7 @@ export class Engine {
     const up = (e: PointerEvent): void => {
       if (this.pointer !== e.pointerId) return;
       this.pointer = null;
+      this.finger = null;
       this.input.hold = false;
     };
     on(this.cv, 'pointerup', up);
@@ -274,6 +279,17 @@ export class Engine {
       this.keys.clear();
       if (this.input.kind === 'keys') this.readKeys();
     });
+  }
+
+  /** A finger resting on a bite ring means that ring. Anywhere else the mosquito flies above the finger, where it can be seen. */
+  private aimFinger(): void {
+    const f = this.finger;
+    if (!f || this.input.kind !== 'pointer') return;
+    const ring = this.input.hold ? this.sim.ringAt(f.x / this.S, f.y / this.S) : null;
+    // the lift shrinks near the bottom edge, so the floor stays in reach
+    const lift = FINGER_LIFT * Math.min(1, Math.max(0, (this.cssH - f.y) / 140));
+    this.input.x = ring ? ring.x : f.x / this.S;
+    this.input.y = ring ? ring.y : (f.y - lift) / this.S;
   }
 
   private readKeys(): void {
@@ -307,6 +323,8 @@ export class Engine {
     if (this.freeze > 0) this.freeze -= dt;
     else {
       if (this.mode === 'title') this.driveTitle();
+      // the skin moves under a finger that rests
+      else this.aimFinger();
       const n = dt > 1 / 58 ? Math.ceil(dt * 60) : 1;
       for (let i = 0; i < n; i++) this.sim.step(dt / n, this.input);
       if (this.mode === 'title') this.keepTitleCalm();

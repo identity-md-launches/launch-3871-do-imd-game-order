@@ -686,3 +686,11 @@ h2 {
     gap: 4px 12px;
   }
 }
+/* small screens: keep every button of the pause dialog in view */
+@media (max-height: 520px), (max-width: 359px) {
+  .keys {
+    font-size: var(--size-s);
+    line-height: 1.3;
+    gap: 2px;
+  }
+}
